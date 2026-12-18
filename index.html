@@ -1,691 +1,148 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="MedReach Partners provides outbound calling and business development support for healthcare and medical billing companies.">
-<meta name="theme-color" content="#071426">
-<title>MedReach Partners | Healthcare Outreach & Cold Calling</title>
-
-<style>
-:root {
-  --navy:#071426;
-  --gold:#e8b84e;
-  --gold2:#ffd778;
-  --white:#f7f8fb;
-  --muted:#b7c2d1;
-  --line:rgba(232,184,78,.22);
-  --card:rgba(255,255,255,.045);
-}
-
-* { box-sizing:border-box; }
-html { scroll-behavior:smooth; }
-
-body {
-  margin:0;
-  background:var(--navy);
-  color:var(--white);
-  font-family:Arial,Helvetica,sans-serif;
-  line-height:1.65;
-}
-
-a { color:inherit; text-decoration:none; }
-
-.container {
-  width:min(1120px,92%);
-  margin:auto;
-}
-
-/* HEADER */
-
-header {
-  position:sticky;
-  top:0;
-  z-index:20;
-  background:rgba(7,20,38,.96);
-  backdrop-filter:blur(12px);
-  border-bottom:1px solid var(--line);
-}
-
-.nav {
-  min-height:82px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:20px;
-}
-
-.brand {
-  display:flex;
-  align-items:center;
-  gap:12px;
-  min-width:190px;
-}
-
-.brand-logo {
-  width:62px;
-  height:62px;
-  object-fit:contain;
-  border-radius:8px;
-}
-
-.brand-name {
-  font-weight:800;
-  letter-spacing:.4px;
-  font-size:19px;
-  line-height:1.15;
-}
-
-.brand-name small {
-  display:block;
-  color:var(--gold);
-  font-size:10px;
-  letter-spacing:4px;
-  margin-top:5px;
-}
-
-nav {
-  display:flex;
-  gap:24px;
-  align-items:center;
-  font-size:13px;
-  color:#dbe2ec;
-}
-
-nav a:hover { color:var(--gold2); }
-
-.nav-cta,.btn {
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  padding:12px 19px;
-  border-radius:7px;
-  background:linear-gradient(135deg,var(--gold2),#d69b2e);
-  color:#111827;
-  font-weight:800;
-  font-size:13px;
-  border:0;
-}
-
-.menu {
-  display:none;
-  background:none;
-  border:1px solid var(--line);
-  color:white;
-  padding:8px 11px;
-  border-radius:6px;
-  font-size:20px;
-  cursor:pointer;
-}
-
-/* HERO - ORIGINAL DARK THEME, NO BANNER */
-
-.hero {
-  padding:88px 0 76px;
-  position:relative;
-  isolation:isolate;
-  overflow:hidden;
-  background:linear-gradient(110deg,#051122,#0b1d34 52%,#071426);
-}
-
-.hero:after {
-  content:"";
-  position:absolute;
-  z-index:-1;
-  width:430px;
-  height:430px;
-  border:1px solid rgba(232,184,78,.15);
-  border-radius:50%;
-  right:-160px;
-  top:-190px;
-  box-shadow:0 0 0 35px rgba(232,184,78,.025),
-             0 0 0 75px rgba(232,184,78,.02);
-}
-
-.hero-content {
-  position:relative;
-  z-index:1;
-}
-
-.eyebrow {
-  color:var(--gold);
-  font-size:12px;
-  font-weight:800;
-  letter-spacing:2.6px;
-  text-transform:uppercase;
-}
-
-h1 {
-  font-size:clamp(39px,6vw,66px);
-  line-height:1.08;
-  max-width:820px;
-  margin:18px 0;
-}
-
-h1 em {
-  font-style:normal;
-  color:var(--gold2);
-}
-
-.lead {
-  max-width:690px;
-  color:#d4deeb;
-  font-size:17px;
-}
-
-.hero-actions {
-  display:flex;
-  gap:13px;
-  flex-wrap:wrap;
-  margin-top:30px;
-}
-
-.btn-outline {
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  padding:11px 18px;
-  border:1px solid rgba(255,255,255,.3);
-  border-radius:7px;
-  font-weight:700;
-  font-size:13px;
-}
-
-.btn-outline:hover {
-  border-color:var(--gold);
-  color:var(--gold2);
-}
-
-.trustline {
-  display:flex;
-  gap:24px;
-  flex-wrap:wrap;
-  margin-top:42px;
-  color:#e0e7f0;
-  font-size:12px;
-}
-
-.trustline span:before {
-  content:"✦";
-  color:var(--gold);
-  margin-right:8px;
-}
-
-/* GENERAL SECTIONS */
-
-section { padding:76px 0; }
-
-.section-head {
-  text-align:center;
-  max-width:740px;
-  margin:0 auto 38px;
-}
-
-.section-head h2 {
-  font-size:clamp(28px,4vw,40px);
-  line-height:1.2;
-  margin:10px 0;
-}
-
-.section-head p {
-  color:var(--muted);
-  margin:0;
-}
-
-.grid {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:18px;
-}
-
-.card {
-  background:var(--card);
-  border:1px solid var(--line);
-  border-radius:13px;
-  padding:25px;
-}
-
-.icon {
-  width:48px;
-  height:48px;
-  border-radius:11px;
-  background:rgba(232,184,78,.12);
-  display:grid;
-  place-items:center;
-  color:var(--gold2);
-  font-size:23px;
-  margin-bottom:17px;
-}
-
-.card h3 {
-  font-size:18px;
-  margin:0 0 9px;
-}
-
-.card p {
-  color:var(--muted);
-  font-size:14px;
-  margin:0;
-}
-
-/* ABOUT */
-
-.about {
-  background:linear-gradient(180deg,rgba(255,255,255,.018),transparent);
-}
-
-.about-grid {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:48px;
-  align-items:center;
-}
-
-.about h2 {
-  font-size:clamp(28px,4vw,40px);
-  line-height:1.2;
-  margin:12px 0;
-}
-
-.about p { color:var(--muted); }
-
-.highlight {
-  border-left:3px solid var(--gold);
-  padding:15px 18px;
-  background:rgba(232,184,78,.07);
-  color:#e8edf5;
-  border-radius:0 8px 8px 0;
-  margin-top:22px;
-}
-
-.gold { color:var(--gold2); }
-
-/* PROCESS */
-
-.steps {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:18px;
-  counter-reset:step;
-}
-
-.step {
-  padding:24px;
-  border:1px solid var(--line);
-  border-radius:12px;
-  background:var(--card);
-}
-
-.step:before {
-  counter-increment:step;
-  content:"0" counter(step);
-  color:var(--gold);
-  font-size:13px;
-  font-weight:900;
-  letter-spacing:2px;
-}
-
-.step h3 { margin:10px 0 6px; }
-
-.step p {
-  margin:0;
-  color:var(--muted);
-  font-size:14px;
-}
-
-/* CTA */
-
-.cta {
-  padding:58px 28px;
-  text-align:center;
-  border:1px solid var(--line);
-  border-radius:16px;
-  background:radial-gradient(ellipse at top,rgba(232,184,78,.12),transparent 60%),#0b1d34;
-}
-
-.cta h2 {
-  font-size:clamp(27px,4vw,39px);
-  margin:8px 0;
-}
-
-.cta p {
-  color:var(--muted);
-  max-width:680px;
-  margin:0 auto 24px;
-}
-
-/* CONTACT */
-
-.contact-grid {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:18px;
-}
-
-.contact-box {
-  padding:24px;
-  border:1px solid var(--line);
-  border-radius:12px;
-  background:var(--card);
-}
-
-.contact-box strong {
-  display:block;
-  color:var(--gold2);
-  margin-bottom:6px;
-}
-
-.contact-box p {
-  color:var(--muted);
-  font-size:14px;
-  margin:0;
-  overflow-wrap:anywhere;
-}
-
-.email-link {
-  color:#fff;
-  text-decoration:underline;
-  text-decoration-color:var(--gold);
-  text-underline-offset:4px;
-}
-
-.note {
-  max-width:850px;
-  margin:24px auto 0;
-  padding:15px 18px;
-  border:1px solid rgba(232,184,78,.18);
-  border-radius:9px;
-  color:#c7d0dc;
-  font-size:12px;
-  text-align:center;
-}
-
-/* FOOTER */
-
-footer {
-  border-top:1px solid var(--line);
-  padding:27px 0;
-  color:var(--muted);
-  font-size:12px;
-}
-
-.footer-inner {
-  display:flex;
-  justify-content:space-between;
-  gap:15px;
-  flex-wrap:wrap;
-}
-
-/* MOBILE */
-
-@media(max-width:800px) {
-  nav {
-    display:none;
-    position:absolute;
-    top:82px;
-    left:0;
-    right:0;
-    background:#09182b;
-    padding:18px 5%;
-    flex-direction:column;
-    align-items:flex-start;
-    border-bottom:1px solid var(--line);
-  }
-
-  nav.open { display:flex; }
-  .menu { display:block; }
-  .nav-cta { display:none; }
-
-  .brand-logo {
-    width:54px;
-    height:54px;
-  }
-
-  .grid,.about-grid,.contact-grid,.steps {
-    grid-template-columns:1fr;
-  }
-
-  .hero { padding:68px 0 58px; }
-  .lead { font-size:15px; }
-  section { padding:58px 0; }
-}
-
-@media(max-width:420px) {
-  .brand-name { font-size:17px; }
-  .brand-logo {
-    width:48px;
-    height:48px;
-  }
-  .hero { padding:58px 0 50px; }
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MediReach Partners provides professional outbound calling and healthcare business outreach support.">
+  <title>MediReach Partners | Healthcare Business Outreach</title>
+  <style>
+    :root {
+      --navy:#071426; --navy2:#0d2038; --gold:#d7ad55; --gold2:#f0d28a;
+      --white:#f7f8fb; --muted:#b8c2d1; --line:rgba(215,173,85,.22);
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:Arial,Helvetica,sans-serif;background:var(--navy);color:var(--white);line-height:1.65}
+    a{color:inherit;text-decoration:none}
+    .container{width:min(1120px,92%);margin:auto}
+    header{position:sticky;top:0;z-index:20;background:rgba(5,16,31,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+    .nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{display:flex;align-items:center;gap:12px;font-size:20px;font-weight:800;letter-spacing:.2px}
+    .brand img{width:48px;height:48px;object-fit:contain}
+    .brand span{color:var(--gold2)}
+    nav{display:flex;gap:22px;align-items:center;font-size:14px;color:var(--muted)}
+    nav a:hover{color:var(--gold2)}
+    .email-btn,.primary-btn{display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#101827;font-weight:800;padding:12px 21px;border-radius:7px;border:0}
+    .email-btn:hover,.primary-btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+    .hero{position:relative;isolation:isolate;min-height:590px;display:flex;align-items:center;overflow:hidden;border-bottom:1px solid var(--line)}
+    .hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,16,31,.97),rgba(5,16,31,.82) 55%,rgba(5,16,31,.72)),url("assets/medreach-banner.png") center/cover no-repeat;z-index:-1}
+    .hero-content{max-width:720px;padding:90px 0}
+    .eyebrow{color:var(--gold2);text-transform:uppercase;letter-spacing:2.5px;font-size:12px;font-weight:800}
+    h1{font-size:clamp(38px,6vw,66px);line-height:1.1;margin:18px 0 20px}
+    h1 span,.gold{color:var(--gold2)}
+    .hero p{max-width:620px;color:#d1d9e5;font-size:18px;margin-bottom:30px}
+    .section{padding:82px 0}
+    .section.alt{background:var(--navy2)}
+    .section-head{max-width:720px;margin-bottom:38px}
+    .section h2{font-size:clamp(29px,4vw,42px);line-height:1.2;margin:10px 0 14px}
+    .section-head p,.muted{color:var(--muted)}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .card{padding:27px;background:linear-gradient(145deg,rgba(18,42,69,.9),rgba(9,26,46,.95));border:1px solid var(--line);border-radius:12px}
+    .card .num{color:var(--gold2);font-size:13px;font-weight:800;letter-spacing:1px}
+    .card h3{font-size:20px;margin:12px 0 9px}
+    .card p{color:var(--muted);font-size:15px}
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:step}
+    .step{border-left:2px solid var(--gold);padding:5px 0 5px 20px}
+    .step h3{margin-bottom:8px}
+    .step p{color:var(--muted);font-size:15px}
+    .contact-box{display:flex;justify-content:space-between;align-items:center;gap:25px;padding:36px;background:linear-gradient(120deg,#102b49,#0b1c32);border:1px solid var(--line);border-radius:14px}
+    .contact-box p{color:var(--muted);margin-top:8px}
+    footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+    .footer-inner{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    @media(max-width:760px){
+      .nav{padding:12px 0;align-items:flex-start;flex-direction:column}
+      nav{width:100%;gap:14px;flex-wrap:wrap;font-size:13px}
+      .nav>.email-btn{position:absolute;right:4%;top:17px;padding:9px 12px;font-size:12px}
+      .brand{font-size:18px}
+      .hero{min-height:520px}
+      .hero-content{padding:72px 0}
+      .grid,.steps{grid-template-columns:1fr}
+      .section{padding:62px 0}
+      .contact-box{align-items:flex-start;flex-direction:column}
+    }
+  </style>
 </head>
-
 <body>
-
 <header>
   <div class="container nav">
-
-    <a class="brand" href="#home" aria-label="MedReach Partners home">
-      <img class="brand-logo" src="medreach-logo.jpeg" alt="MedReach Partners MR medical logo">
-      <span class="brand-name">
-        MedReach
-        <small>PARTNERS</small>
-      </span>
+    <a class="brand" href="#home">
+      <img src="assets/medreach-logo.png" alt="MediReach Partners logo">
+      <span>MediReach Partners</span>
     </a>
-
-    <nav id="menu">
-      <a href="#home">Home</a>
-      <a href="#about">About</a>
-      <a href="#services">Services</a>
-      <a href="#process">How It Works</a>
-      <a href="#contact">Contact</a>
+    <nav aria-label="Main navigation">
+      <a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a>
+      <a href="#process">How It Works</a><a href="#contact">Contact</a>
     </nav>
-
-    <a class="nav-cta" href="#contact">Partner With Us</a>
-
-    <button class="menu" aria-label="Open navigation" onclick="document.getElementById('menu').classList.toggle('open')">
-      ☰
-    </button>
-
+    <a class="email-btn" href="mailto:medreachpartners@gmail.com?subject=MediReach%20Partners%20Inquiry">Email Us</a>
   </div>
 </header>
 
 <main>
-
-<section class="hero" id="home">
-  <div class="container hero-content">
-
-    <div class="eyebrow">
-      Healthcare outbound calling & business support
-    </div>
-
-    <h1>
-      Connecting Healthcare.<br>
-      <em>Creating Opportunities.</em>
-    </h1>
-
-    <p class="lead">
-      MedReach Partners provides professional outbound calling and business development support for medical billing, RCM, and other healthcare service companies. We help introduce services to relevant business contacts and pass along interested inquiries.
-    </p>
-
-    <div class="hero-actions">
-      <a class="btn" href="#contact">Discuss a Partnership</a>
-      <a class="btn-outline" href="#services">Explore Our Services</a>
-    </div>
-
-    <div class="trustline">
-      <span>Outbound calling support</span>
-      <span>Business contact research</span>
-      <span>Prospect follow-up</span>
-    </div>
-
-  </div>
-</section>
-
-<section id="about" class="about">
-  <div class="container about-grid">
-
-    <div>
-      <div class="eyebrow">Who we are</div>
-      <h2>A practical outreach support partner.</h2>
-
-      <p>
-        MedReach Partners supports healthcare-related businesses through outbound calling and business development assistance. Our role is to contact relevant business prospects, share information supplied by the client, and identify people who are interested in learning more.
-      </p>
-
-      <p>
-        We do not claim to own, employ, or represent physicians. Any calls and contact lists are handled according to the client’s instructions and applicable calling, privacy, and opt-out requirements.
-      </p>
-    </div>
-
-    <div class="highlight">
-      <strong class="gold">Our commitment</strong><br>
-      Clear communication, respectful conversations, accurate call records, and transparent reporting. Any campaign scope, target audience, and calling arrangements are agreed with the client before work begins.
-    </div>
-
-  </div>
-</section>
-
-<section id="services">
-  <div class="container">
-
-    <div class="section-head">
-      <div class="eyebrow">What we do</div>
-      <h2>Outbound outreach services</h2>
-      <p>Flexible calling and prospecting support for healthcare service providers.</p>
-    </div>
-
-    <div class="grid">
-
-      <article class="card">
-        <div class="icon">☎</div>
-        <h3>Cold Calling Support</h3>
-        <p>Professional outbound calls to relevant business contacts using an agreed campaign brief and approved contact list.</p>
-      </article>
-
-      <article class="card">
-        <div class="icon">⌕</div>
-        <h3>Business Contact Research</h3>
-        <p>Organizing and reviewing business contact information against the target audience and campaign requirements.</p>
-      </article>
-
-      <article class="card">
-        <div class="icon">↗</div>
-        <h3>Prospect Follow-Up</h3>
-        <p>Recording call outcomes and passing interested inquiries to the client’s team for their own follow-up.</p>
-      </article>
-
-    </div>
-  </div>
-</section>
-
-<section id="process" class="about">
-  <div class="container">
-
-    <div class="section-head">
-      <div class="eyebrow">Simple & transparent</div>
-      <h2>How a campaign works</h2>
-      <p>We agree on the campaign details before any outreach begins.</p>
-    </div>
-
-    <div class="steps">
-
-      <div class="step">
-        <h3>Define the target</h3>
-        <p>Agree on the business audience, calling purpose, approved script, and contact-list source.</p>
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="hero-content">
+        <div class="eyebrow">Healthcare Business Outreach</div>
+        <h1>Connecting Healthcare.<br><span>Creating Opportunities.</span></h1>
+        <p>MediReach Partners supports healthcare service businesses with professional outbound calling, contact research, and organized prospect follow-up.</p>
+        <a class="primary-btn" href="mailto:medreachpartners@gmail.com?subject=Let's%20Connect%20-%20MediReach%20Partners">Let's Connect</a>
       </div>
+    </div>
+  </section>
 
-      <div class="step">
-        <h3>Make professional calls</h3>
-        <p>Conduct respectful calls, identify whether the contact is interested, and honor requests not to be contacted again.</p>
+  <section class="section" id="about">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">About MediReach Partners</div>
+        <h2>Helping healthcare businesses <span class="gold">reach the right audience.</span></h2>
+        <p>We provide outreach support to medical billing, revenue cycle management (RCM), and other healthcare service businesses. Our work focuses on clear communication, organized calling activity, and responsible prospect follow-up.</p>
       </div>
+    </div>
+  </section>
 
-      <div class="step">
-        <h3>Share call outcomes</h3>
-        <p>Provide accurate records and forward interested inquiries to the client for next steps.</p>
+  <section class="section alt" id="services">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">What We Do</div>
+        <h2>Our <span class="gold">Services</span></h2>
+        <p>Practical outreach support shaped around each client's campaign brief and approved contact list.</p>
       </div>
-
+      <div class="grid">
+        <article class="card"><div class="num">01 / OUTREACH</div><h3>Cold Calling Support</h3><p>Professional outbound calls to relevant business contacts using client-approved contact lists and campaign guidance.</p></article>
+        <article class="card"><div class="num">02 / RESEARCH</div><h3>Business Contact Research</h3><p>Research and organize business contact information against the client's target audience and outreach requirements.</p></article>
+        <article class="card"><div class="num">03 / FOLLOW-UP</div><h3>Prospect Follow-Up</h3><p>Record call outcomes, maintain clear notes, and pass along inquiries from contacts who express interest.</p></article>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section>
-  <div class="container">
-    <div class="cta">
-
-      <div class="eyebrow">Let's work together</div>
-      <h2>Need outbound calling support?</h2>
-
-      <p>
-        Tell us about your healthcare or medical billing business, your target audience, and the type of calling support you need.
-      </p>
-
-      <a class="btn" href="mailto:medreachpartners@gmail.com?subject=Outbound%20Calling%20Inquiry%20-%20MedReach%20Partners">
-        Email MedReach Partners
-      </a>
-
+  <section class="section" id="process">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">A Clear Process</div>
+        <h2>How It <span class="gold">Works</span></h2>
+      </div>
+      <div class="steps">
+        <div class="step"><h3>Understand the Campaign</h3><p>We review the client's service, target audience, approved contact list, and calling brief.</p></div>
+        <div class="step"><h3>Conduct Outreach</h3><p>Calls are made with honest identification and respectful communication, following applicable calling rules.</p></div>
+        <div class="step"><h3>Share Outcomes</h3><p>Call results and interested inquiries are documented and shared with the client for next steps.</p></div>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section id="contact">
-  <div class="container">
-
-    <div class="section-head">
-      <div class="eyebrow">Contact us</div>
-      <h2>Let's discuss your campaign</h2>
-      <p>For business and outbound calling inquiries, contact us by email.</p>
-    </div>
-
-    <div class="contact-grid">
-
+  <section class="section alt" id="contact">
+    <div class="container">
       <div class="contact-box">
-        <strong>Business Email</strong>
-        <p>
-          <a class="email-link" href="mailto:medreachpartners@gmail.com">
-            medreachpartners@gmail.com
-          </a>
-        </p>
+        <div><div class="eyebrow">Get In Touch</div><h2>Let's start a conversation.</h2><p>For business inquiries and outreach support, contact MediReach Partners.</p></div>
+        <a class="email-btn" href="mailto:medreachpartners@gmail.com?subject=Business%20Inquiry%20-%20MediReach%20Partners">Email Us</a>
       </div>
-
-      <div class="contact-box">
-        <strong>Campaign Inquiries</strong>
-        <p>
-          <a class="email-link" href="mailto:medreachpartners@gmail.com?subject=Campaign%20Inquiry%20-%20MedReach%20Partners">
-            Send a campaign inquiry
-          </a>
-        </p>
-      </div>
-
     </div>
-
-    <div class="note">
-      Calling campaigns should use lawfully obtained business contact information, follow applicable calling rules, identify the caller and purpose honestly, and respect opt-out or do-not-call requests.
-    </div>
-
-  </div>
-</section>
-
+  </section>
 </main>
 
 <footer>
   <div class="container footer-inner">
-    <span>© <span id="year"></span> <span class="gold">MedReach Partners</span>. All rights reserved.</span>
-    <span>Connecting Healthcare. Creating Opportunities.</span>
+    <span>© 2026 MediReach Partners. All rights reserved.</span>
+    <span>Connecting Healthcare, Creating Opportunities.</span>
   </div>
 </footer>
-
-<script>
-document.getElementById('year').textContent = new Date().getFullYear();
-
-document.querySelectorAll('#menu a').forEach(function(a) {
-  a.addEventListener('click', function() {
-    document.getElementById('menu').classList.remove('open');
-  });
-});
-</script>
-
 </body>
 </html>
